@@ -16,9 +16,11 @@ refer to. Read it before working there.
 - Commit and push together, always. Subject: `area: what changed`, lowercase,
   imperative. Body: why, with the evidence and numbers that justified it.
   Never leave commits local.
-- Keep branches and worktrees few: local disk is tight. Merge finished work
-  into `main` as soon as it is verified, then delete the branch and its
-  worktree. Afterwards clear the build caches that work left (Xcode
+- Keep branches and worktrees few: local disk is tight. Always merge
+  finished work into `main` as soon as it is verified, without asking
+  first, then delete the branch and its worktree. Merging is not deploying:
+  restarting a live service still needs the user's go, and that request
+  says what behavior changes. Afterwards clear the build caches that work left (Xcode
   DerivedData, `.build`, scratch files); they regenerate on the next build.
 - Fix once, fix everywhere: when fixing a bug, search the codebase for the
   same pattern and extract the fix into a shared helper.
